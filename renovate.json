@@ -49,11 +49,11 @@
       "automerge": false
     },
     {
-      "description": "TEMP cap: qbit_manage 4.9.1 max qBittorrent 5.2.2 — remove when qbit_manage supports 5.2.3",
+      "description": "Cap qBittorrent to the max version supported by qbit_manage (v5.0.0 SUPPORTED_VERSIONS master: v5.3.0) — raise together with qbit_manage",
       "matchPackageNames": [
         "lscr.io/linuxserver/qbittorrent"
       ],
-      "allowedVersions": "<=5.2.2"
+      "allowedVersions": "<=5.3.0"
     }
   ],
   "prConcurrentLimit": 20,

@@ -80,7 +80,7 @@ radarr:
           image:
             # renovate: image=lscr.io/linuxserver/radarr
             repository: lscr.io/linuxserver/radarr
-            tag: "6.4.4"
+            tag: "7.0.3"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
@@ -141,7 +141,7 @@ prowlarr:
           image:
             # renovate: image=lscr.io/linuxserver/prowlarr
             repository: lscr.io/linuxserver/prowlarr
-            tag: "2.7.0"
+            tag: "3.1.0"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
@@ -195,7 +195,7 @@ qbittorrent:
             repository: lscr.io/linuxserver/qbittorrent
             # 5.2.2 cap: qbit_manage 4.9.1 refuse >5.2.2 (jobs Error). Lever le cap
             # renovate.json (allowedVersions) quand qbit_manage supporte 5.2.3.
-            tag: "5.2.2"  # pinned per D-04-PIN-01 from evidence/current-image-tags.txt digest sha256:2e0148... (was: latest)
+            tag: "5.3.0"  # max qBittorrent supported by qbit_manage v5.0.0 (see renovate.json cap) — bump both together
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
@@ -746,7 +746,7 @@ qbit-manage:
           image:
             # renovate: image=ghcr.io/stuffanthings/qbit_manage
             repository: ghcr.io/stuffanthings/qbit_manage
-            tag: "v4.15.0"
+            tag: "v5.0.0"
             pullPolicy: IfNotPresent
           command:
             - sh
@@ -757,7 +757,7 @@ qbit-manage:
           image:
             # renovate: image=ghcr.io/stuffanthings/qbit_manage
             repository: ghcr.io/stuffanthings/qbit_manage
-            tag: "v4.15.0"
+            tag: "v5.0.0"
             pullPolicy: IfNotPresent
           env:
             TZ: "Europe/Paris"
@@ -983,7 +983,7 @@ tdarr:
           image:
             # renovate: image=ghcr.io/haveagitgat/tdarr
             repository: ghcr.io/haveagitgat/tdarr
-            tag: "2.96.01"
+            tag: "3.12.00"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
