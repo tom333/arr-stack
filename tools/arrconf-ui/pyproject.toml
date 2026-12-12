@@ -5,7 +5,7 @@ requires-python = ">=3.13"
 dependencies = [
   "arrconf",                         # editable install of sibling package — provides RootConfig + load_config
   "fastapi>=0.168,<0.169",
-  "uvicorn[standard]>=0.54,<0.55",
+  "uvicorn[standard]>=0.56,<0.57",
   "typer>=0.27.3,<0.28",
   "pydantic>=2.13,<3",
   "ruyaml>=0.91,<0.92",
