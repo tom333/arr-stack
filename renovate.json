@@ -54,6 +54,16 @@
         "lscr.io/linuxserver/qbittorrent"
       ],
       "allowedVersions": "<=5.3.0"
+    },
+    {
+      "description": "Python runtime image must match the uv builder's python (ghcr.io/astral-sh/uv:*-python3.14-*): the venv is copied from builder to runtime, so a runtime-only minor bump breaks every image (`No module named 'arrconf'`, 2026-12-12). Raise together with the builder tag in all 3 Dockerfiles.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.15"
     }
   ],
   "prConcurrentLimit": 20,
