@@ -400,7 +400,7 @@ jellyfin:
           image:
             # renovate: image=lscr.io/linuxserver/jellyfin
             repository: lscr.io/linuxserver/jellyfin
-            tag: "10.11.11"
+            tag: "12.4ubu2604-ls63"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
