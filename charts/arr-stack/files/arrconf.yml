@@ -18,16 +18,16 @@ jellyfin:
       - name: Studio Images
       - name: Kodi Sync Queue
       - config:
-          AutoSkip: false
           AutoSkipCredits: false
+          AutoSkipIntro: false
           MaxParallelism: 1
         install_guid: c83d86bb-a1e0-4c35-a113-e2101cf4ee6b
         install_repo_url: https://intro-skipper.org/manifest.json
-        install_version: 1.10.11.19
+        install_version: 12.0.8.0
         name: Intro Skipper
       - install_guid: bc4aad2e-d3d0-4725-a5e2-fd07949e5b42
         install_repo_url: https://repo.jellyfin.org/files/plugin/manifest.json
-        install_version: 13.0.0.0
+        install_version: 15.0.0.0
         name: TMDb Box Sets
     server_config:
       activity_log_retention_days: 30
@@ -58,7 +58,6 @@ jellyfin:
         EnableMediaConversion: true
         EnableMediaPlayback: true
         EnablePlaybackRemuxing: true
-        EnablePlaylistManagement: true
         EnablePublicSharing: false
         EnableRemoteAccess: true
         EnableRemoteControlOfOtherUsers: false

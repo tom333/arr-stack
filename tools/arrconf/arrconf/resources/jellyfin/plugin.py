@@ -21,12 +21,15 @@ class IntroSkipperConfig(BaseModel):
     """Intro Skipper plugin configuration (POST /Plugins/{id}/Configuration body).
 
     Fields mirror intro-skipper's config JSON keys (PascalCase per Jellyfin convention).
-    AutoSkip defaults to False per PROJECT.md Out of Scope: show skip button only,
+    AutoSkipIntro defaults to False per PROJECT.md Out of Scope: show skip button only,
     never auto-skip (user preference preservation).
     """
 
     model_config = ConfigDict(extra="allow")
-    AutoSkip: bool = Field(default=False)  # false = show skip button only (PROJECT.md Out of Scope)
+    # Intro Skipper 12.x renamed AutoSkip -> AutoSkipIntro.
+    AutoSkipIntro: bool = Field(
+        default=False
+    )  # false = show skip button only (PROJECT.md Out of Scope)
     AutoSkipCredits: bool = Field(default=False)
     MaxParallelism: int = Field(default=1)  # D-05: concurrency=1 for single-node MicroK8s
 

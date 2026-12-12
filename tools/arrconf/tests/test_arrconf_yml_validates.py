@@ -268,7 +268,7 @@ def test_arrconf_yml_validates_jellyfin() -> None:
     assert boxsets.install_guid == "bc4aad2e-d3d0-4725-a5e2-fd07949e5b42"
     assert intro.config is not None
     assert intro.config.MaxParallelism == 1
-    assert intro.config.AutoSkip is False
+    assert intro.config.AutoSkipIntro is False
 
 
 # -- Phase 9 assertions (D-01, D-02, D-03, D-04 — categories block) ----------

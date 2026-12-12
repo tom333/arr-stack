@@ -511,16 +511,16 @@
     },
     "IntroSkipperConfig": {
       "additionalProperties": true,
-      "description": "Intro Skipper plugin configuration (POST /Plugins/{id}/Configuration body).\n\nFields mirror intro-skipper's config JSON keys (PascalCase per Jellyfin convention).\nAutoSkip defaults to False per PROJECT.md Out of Scope: show skip button only,\nnever auto-skip (user preference preservation).",
+      "description": "Intro Skipper plugin configuration (POST /Plugins/{id}/Configuration body).\n\nFields mirror intro-skipper's config JSON keys (PascalCase per Jellyfin convention).\nAutoSkipIntro defaults to False per PROJECT.md Out of Scope: show skip button only,\nnever auto-skip (user preference preservation).",
       "properties": {
-        "AutoSkip": {
-          "default": false,
-          "title": "Autoskip",
-          "type": "boolean"
-        },
         "AutoSkipCredits": {
           "default": false,
           "title": "Autoskipcredits",
+          "type": "boolean"
+        },
+        "AutoSkipIntro": {
+          "default": false,
+          "title": "Autoskipintro",
           "type": "boolean"
         },
         "MaxParallelism": {

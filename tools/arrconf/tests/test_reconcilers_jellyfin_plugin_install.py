@@ -209,7 +209,7 @@ def _system_config_fixture() -> dict[str, Any]:
 def _intro_skipper_plugin_config_cluster() -> dict[str, Any]:
     """GET /Plugins/{id}/Configuration response — default cluster state (no custom config)."""
     return {
-        "AutoSkip": False,
+        "AutoSkipIntro": False,
         "AutoSkipCredits": False,
         "MaxParallelism": 3,  # differs from desired (1) → should trigger a POST
         "SkipButtonEndTimePadding": 5,
@@ -220,7 +220,7 @@ def _intro_skipper_plugin_config_cluster() -> dict[str, Any]:
 def _intro_skipper_plugin_config_matching() -> dict[str, Any]:
     """GET /Plugins/{id}/Configuration — already matches desired config (no-op)."""
     return {
-        "AutoSkip": False,
+        "AutoSkipIntro": False,
         "AutoSkipCredits": False,
         "MaxParallelism": 1,  # matches desired → no-op
         "SkipButtonEndTimePadding": 5,
@@ -276,7 +276,7 @@ def _make_instance_with_intro_skipper(**overrides: Any) -> JellyfinInstance:
                     install_version=INTRO_SKIPPER_VERSION,
                     install_repo_url=INTRO_SKIPPER_REPO,
                     config=IntroSkipperConfig(
-                        AutoSkip=False,
+                        AutoSkipIntro=False,
                         AutoSkipCredits=False,
                         MaxParallelism=1,
                     ),
@@ -443,7 +443,7 @@ def test_plugin_config_applied_when_plugin_active(respx_mock: respx.MockRouter) 
     """JFSKIP-03: GET+diff+POST /Plugins/{id}/Configuration when Active and config drifted.
 
     Cluster has MaxParallelism=3 (differs from desired=1) → POST fires.
-    Body must contain AutoSkip, AutoSkipCredits, MaxParallelism.
+    Body must contain AutoSkipIntro, AutoSkipCredits, MaxParallelism.
     """
     captured_body: dict[str, Any] = {}
 
@@ -467,7 +467,7 @@ def test_plugin_config_applied_when_plugin_active(respx_mock: respx.MockRouter) 
 
     assert config_post_route.called, "POST /Plugins/{id}/Configuration should have been called"
     assert "plugin_config_applied:Intro Skipper" in result.actions_taken
-    assert captured_body.get("AutoSkip") is False
+    assert captured_body.get("AutoSkipIntro") is False
     assert captured_body.get("AutoSkipCredits") is False
     assert captured_body.get("MaxParallelism") == 1
 

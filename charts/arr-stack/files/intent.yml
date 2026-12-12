@@ -405,7 +405,6 @@ apps:
           EnableUserPreferenceAccess: true
           EnableRemoteControlOfOtherUsers: false
           EnableSharedDeviceControl: true
-          EnablePlaylistManagement: true
           EnableCollectionManagement: false
           EnableSubtitleManagement: false
           SyncPlayAccess: "CreateAndJoinGroups"
@@ -441,7 +440,7 @@ apps:
             install_version: "12.0.8.0"
             install_repo_url: "https://intro-skipper.org/manifest.json"
             config:
-              AutoSkip: false          # show skip button only; auto-skip is Out of Scope (PROJECT.md)
+              AutoSkipIntro: false     # show skip button only; auto-skip is Out of Scope (PROJECT.md)
               AutoSkipCredits: false
               MaxParallelism: 1        # D-05: off-peak concurrency cap for single-node MicroK8s
           # Phase 29 (SAGAS-03): TMDb Box Sets install (two-run, ADR-9). Auto-groups movies
