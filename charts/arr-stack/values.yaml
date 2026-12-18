@@ -379,6 +379,15 @@ flaresolverr:
           env:
             TZ: "Europe/Paris"
             LOG_LEVEL: "info"
+          # 2026-12-18 : sans limite, chromium fuyait jusqu'à ~24 Go (python + chromium)
+          # et a provoqué un OOM global du nœud pc puis son reboot. Mieux vaut un
+          # OOMKill de flaresolverr seul (redémarré par kubelet) que du nœud entier.
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
   service:
     main:
       controller: main
