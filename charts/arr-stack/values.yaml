@@ -992,7 +992,7 @@ tdarr:
           image:
             # renovate: image=ghcr.io/haveagitgat/tdarr
             repository: ghcr.io/haveagitgat/tdarr
-            tag: "3.12.00"
+            tag: "3.14.00"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
