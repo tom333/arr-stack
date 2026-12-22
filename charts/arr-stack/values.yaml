@@ -141,7 +141,7 @@ prowlarr:
           image:
             # renovate: image=lscr.io/linuxserver/prowlarr
             repository: lscr.io/linuxserver/prowlarr
-            tag: "3.1.0"
+            tag: "3.2.1"
           env:
             TZ: "Europe/Paris"
             PUID: "1000"
