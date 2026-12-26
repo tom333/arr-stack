@@ -576,7 +576,7 @@ configarr:
           image:
             # renovate: image=ghcr.io/raydak-labs/configarr
             repository: ghcr.io/raydak-labs/configarr
-            tag: "1.41.1"
+            tag: "1.44.3"
             pullPolicy: IfNotPresent
           tty: true  # D-04-CRON-04 MANDATORY (npm process exits without TTY)
           env:
